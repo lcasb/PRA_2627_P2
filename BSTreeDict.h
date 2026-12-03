@@ -27,7 +27,7 @@ class BSTreeDict: public Dict<V> {
 		tree->insert(TableEntry<V>(key, value));
 	}
 	//Busca valor asociado a una clave
-	V search(std::string key) const override{
+	V search(std::string key) override{
 		TableEntry<V> entry = tree->search(TableEntry<V>(key));
 		return entry.value;
 	}
@@ -38,11 +38,11 @@ class BSTreeDict: public Dict<V> {
 			return val;
 	}
         //Devuelve el número de elementos en el diccionario
-	int entries() const override{
+	int entries() override{
 		return tree->size();
 	}	
 	//Sobrecarga del operador[]
-	 V operator[](std::string key) const{
+	 V operator[](std::string key){
 		return search(key);
 	 }	
 	//Sobrecarga del operador << para imprimir el diccionario
