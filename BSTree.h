@@ -15,7 +15,7 @@ class BSTree {
 	//Método recursivo privado para la búsqueda de elementos
 	BSNode<T>* search(BSNode<T>* n, T e) const{
 		if(n==nullptr){
-			throw std::invalid_argument("Elemento no encontrado");
+			throw std::runtime_error("Elemento no encontrado");
 		}else if(n->elem < e){
 			return search(n->right, e);
 		}else if(n->elem > e){

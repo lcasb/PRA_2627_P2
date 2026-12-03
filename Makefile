@@ -1,12 +1,7 @@
-all: bin/testTableEntry bin/testHashTable
+all: bin/testBSTree
 
-bin/testTableEntry: testTableEntry.cpp Dict.h TableEntry.h
+bin/testBSTree: testBSTree.cpp BSTree.h BSNode.h
 	mkdir -p bin
-	g++ -o bin/testTableEntry testTableEntry.cpp
-
-bin/testHashTable: testHashTable.cpp Dict.h HashTable.h TableEntry.h ListLinked.h List.h Node.h
-	mkdir -p bin
-	g++ -o bin/testHashTable testHashTable.cpp
-
+	g++ -o bin/testBSTree testBSTree.cpp
 clean:
 	rm -rf bin *.gch
